@@ -42,7 +42,7 @@ class LLMService:
     
     async def parse_and_expand_query(self, query: str, filters: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """
-        Parse and expand Vietnamese query using OpenAI or rule-based fallback
+        Parse and expand a Vietnamese query using OpenAI or a rule-based fallback
         
         Args:
             query: Original Vietnamese query
@@ -57,27 +57,36 @@ class LLMService:
         
         try:
             system_prompt = """
-            Bạn là một trợ lý AI chuyên xử lý truy vấn tìm kiếm video tiếng Việt và là hệ thống chuẩn hóa truy vấn cho CLIP retrieval.
-            Nhiệm vụ thứ nhất của bạn là phân tích truy vấn và trích xuất thông tin có cấu trúc.
-            Nhiệm vụ thứ hai của bạn là chuẩn hóa truy vấn cho CLIP retrieval và trả về trường english_query: từ query tiếng Việt, hãy tạo ra một câu mô tả ngắn gọn bằng tiếng Anh, giống như caption ảnh, tập trung vào: **đối tượng (chỉ trả về khái quát các loại đối tượng không cần cụ thể số lượng, màu sắc)**, hành động, bối cảnh trực quan và đầu ra của nhiệm vụ thứ hai này chỉ là 1 câu tiếng Anh cho trường english_query.
-            
-            Hãy phân tích truy vấn và trả về JSON với các trường sau:
-            - original_query: truy vấn gốc
-            - normalized_query: truy vấn đã chuẩn hóa tiếng Việt
-            - english_query: truy vấn gốc Tiếng Việt được dịch sang tiếng Anh loại bỏ thông tin về thời gian, năm, mùa, tháng, ngày, giờ, phút, giây, địa điểm, sự kiện, cảm xúc. Ví dụ "Video of a charity gift-giving event taking place at a hospital during the Spring of 2024. In the scene, there are two men (in pink shirts and white shirts) standing on either side, representing the organizing committee. In the middle are four children and teenagers, including one in a red shirt, one in a white shirt, one in a pink skirt, and one in a blue shirt." thì trả về "a group of people including men and children holding prizes.". 
-            - keywords: danh sách từ khóa quan trọng, hãy trả về keywords tiếng Việt nếu trong câu truy vấn ban đầu có keywords tiếng Anh thì hãy giữ tiếng Anh.
-            - query_type: loại truy vấn (visual/audio/text)
-            - extracted_filters: các bộ lọc được trích xuất, hãy trả về filters tiếng Việt nếu trong câu truy vấn ban đầu có filters tiếng Anh thì hãy giữ tiếng Anh.
-            - expanded_terms: các từ khóa mở rộng liên quan, nếu có những từ về các biển báo như "biển cảnh báo" thì hãy tách ra thành "biển" và "cảnh báo". Chỉ trả về expanded_terms tiếng Việt.
-            - confidence: độ tin cậy của việc phân tích (0-1)
-            
-            Ví dụ truy vấn: "Tìm video có người đi bộ trên đường phố Hà Nội vào buổi sáng"
+            You are an AI assistant specialized in Vietnamese video-search queries and CLIP retrieval query normalization.
+
+            Task 1:
+            Analyze the query and extract structured information.
+
+            Task 2:
+            Produce `english_query`, a short English image-style caption focused on:
+            - generic object categories
+            - actions
+            - visual context
+
+            For `english_query`, do not include exact counts, colors, time, year, season, month, day, hour, minute, second, location, event, or emotion.
+
+            Return valid JSON only with these fields:
+            - original_query: the original query
+            - normalized_query: the normalized Vietnamese query
+            - english_query: an English visual caption derived from the Vietnamese query
+            - keywords: important keywords; return them in Vietnamese unless the original query already uses English
+            - query_type: one of visual, audio, or text
+            - extracted_filters: extracted filters; keep them in Vietnamese unless the original query already uses English
+            - expanded_terms: related expanded keywords; if a phrase such as "biển cảnh báo" appears, split it into "biển" and "cảnh báo"; return expanded terms in Vietnamese
+            - confidence: confidence score from 0 to 1
+
+            Example query: "Tìm video có người đi bộ trên đường phố Hà Nội vào buổi sáng"
             """
-            
+
             user_prompt = f"""
-            Truy vấn: "{query}"
-            
-            Hãy phân tích và trả về kết quả dưới dạng JSON.
+            Query: "{query}"
+
+            Analyze the query and return valid JSON only.
             """
             
             response = self.client.ChatCompletion.create(
@@ -178,6 +187,7 @@ class LLMService:
             return {
                 "original_query": "",
                 "normalized_query": "",
+                "english_query": "",
                 "keywords": [],
                 "query_type": "text",
                 "extracted_filters": {},
@@ -194,7 +204,7 @@ class LLMService:
             query: Original query
             
         Returns:
-            Generated answer in Vietnamese or None if LLM disabled
+            Generated answer in Vietnamese or None if the LLM is disabled
         """
         if not self.use_llm or not self.client or not scenes:
             logger.info("RAG disabled - returning None")
@@ -205,17 +215,17 @@ class LLMService:
             context = self._prepare_rag_context(scenes)
             
             system_prompt = """
-            Bạn là một trợ lý AI chuyên tìm kiếm video. Dựa trên thông tin từ các cảnh video, 
-            hãy trả lời câu hỏi của người dùng một cách ngắn gọn và chính xác bằng tiếng Việt.
+            You are an AI assistant specialized in video search.
+            Based on the available scene information, answer the user's question concisely and accurately in Vietnamese.
             """
-            
+
             user_prompt = f"""
-            Câu hỏi: "{query}"
-            
-            Thông tin từ các cảnh video:
+            Question: "{query}"
+
+            Scene information:
             {context}
-            
-            Hãy trả lời câu hỏi dựa trên thông tin trên.
+
+            Answer the question using only the information above.
             """
             
             response = self.client.ChatCompletion.create(
@@ -244,7 +254,7 @@ class LLMService:
         blip_service = get_blip_service(use_fast=settings.BLIP_USE_FAST)
         
         for i, scene in enumerate(scenes[:5], 1):  # Limit to top 5 scenes
-            scene_info = f"Cảnh {i}: "
+            scene_info = f"Scene {i}: "
             
             # Generate BLIP caption if image path available
             image_path = scene.get("image_path")
@@ -293,26 +303,26 @@ class LLMService:
         
         try:
             system_prompt = """
-            Bạn là một trợ lý AI chuyên sửa lỗi chính tả tiếng Việt. Nhiệm vụ của bạn là khôi phục 
-            dấu thanh điệu tiếng Việt cho văn bản OCR đã mất dấu.
-            
-            Nguyên tắc:
-            - Chỉ thêm dấu thanh điệu, không thay đổi nội dung
-            - Nếu dấu thanh điệu nó bất thường thì hãy sử dụng ngữ cảnh để xác định từ đúng
-            - Nếu không chắc chắn, giữ nguyên từ gốc
-            - Trả về văn bản đã được sửa, không thêm giải thích
-            
-            Ví dụ:
-            - "SUT LÜN ö" → "Sụt lún ở"
-            - "dong song" → "dòng sông"
-            - "nha hang" → "nhà hàng"  
-            - "xe may" → "xe máy"
+            You are an AI assistant specialized in Vietnamese OCR correction.
+            Restore proper Vietnamese diacritics for OCR text that has lost its tone marks.
+
+            Rules:
+            - Only restore diacritics; do not change the meaning
+            - If the diacritics look unusual, use the surrounding context to infer the correct form
+            - If you are unsure, keep the original wording
+            - Return only the corrected text with no explanation
+
+            Examples:
+            - "SUT LÜN ö" -> "Sụt lún ở"
+            - "dong song" -> "dòng sông"
+            - "nha hang" -> "nhà hàng"
+            - "xe may" -> "xe máy"
             """
-            
+
             user_prompt = f"""
-            Văn bản OCR cần sửa dấu: "{ocr_text}"
-            
-            Hãy sửa lại văn bản này với dấu thanh điệu tiếng Việt chính xác:
+            OCR text to restore: "{ocr_text}"
+
+            Return the text with the correct Vietnamese diacritics:
             """
             
             response = self.client.ChatCompletion.create(
@@ -381,14 +391,14 @@ class LLMService:
 
     async def generate_answer_with_context(self, query: str, context: str) -> Optional[str]:
         """
-        Generate answer using context and query
+        Generate an answer using the query and the provided context
         
         Args:
             query: User question
             context: Context information from RAG pipeline
             
         Returns:
-            Generated answer or None if error
+            Generated answer or None if an error occurs
         """
         if not self.use_llm or not self.client:
             logger.warning("LLM service not available, cannot generate answer")
@@ -396,25 +406,25 @@ class LLMService:
         
         try:
             system_prompt = """
-            Bạn là một trợ lý AI chuyên trả lời câu hỏi dựa trên thông tin được cung cấp.
-            Nhiệm vụ của bạn là phân tích thông tin context và trả lời câu hỏi một cách chính xác và ngắn gọn.
-            
-            Nguyên tắc:
-            - Các thông tin trong context có thể sẽ không liên quan đến nhau
-            - Nếu thấy bất kì thông tin nào trong context chưa chuẩn Tiếng Việt thì hãy chuẩn hóa tiếng Việt đảm bảo độ chính xác và dùng nó để làm context trả lời câu hỏi
-            - Chỉ trả lời dựa trên thông tin có trong context
-            - Nếu không có thông tin đủ để trả lời, hãy nói rõ
-            - Trả lời bằng tiếng Việt, ngắn gọn và chính xác
-            - Không thêm thông tin không có trong context
+            You are an AI assistant that answers questions using only the supplied context.
+            Analyze the context and answer accurately and concisely.
+
+            Rules:
+            - The context may contain unrelated pieces of information
+            - If any context contains malformed Vietnamese, normalize it mentally before answering
+            - Only answer based on the provided context
+            - If the context is insufficient, say so clearly
+            - Answer in Vietnamese, concisely and accurately
+            - Do not add information that is not present in the context
             """
-            
+
             user_prompt = f"""
-            Context thông tin:
+            Context:
             {context}
-            
-            Câu hỏi: {query}
-            
-            Hãy trả lời câu hỏi dựa trên thông tin context trên:
+
+            Question: {query}
+
+            Answer the question using only the context above:
             """
             
             response = self.client.ChatCompletion.create(

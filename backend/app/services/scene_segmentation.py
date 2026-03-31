@@ -1,10 +1,10 @@
 def extract_and_save_frames(video_path: str, output_dir: str, img_ext: str = "jpg"):
     """
-    Trích xuất và lưu toàn bộ frame từ video ra thư mục output_dir.
-    Mỗi frame sẽ được lưu thành file ảnh (jpg/png).
+    Extract all frames from a video and save them to ``output_dir``.
+    Each frame is written as an image file (jpg/png).
     """
     if not os.path.isfile(video_path):
-        print(f"[ERROR] Video không tồn tại: {video_path}")
+        print(f"[ERROR] Video does not exist: {video_path}")
         return
     os.makedirs(output_dir, exist_ok=True)
     cap = cv2.VideoCapture(video_path)
@@ -17,7 +17,7 @@ def extract_and_save_frames(video_path: str, output_dir: str, img_ext: str = "jp
         cv2.imwrite(out_path, frame)
         idx += 1
     cap.release()
-    print(f"[INFO] Đã lưu {idx} frame vào {output_dir}")
+    print(f"[INFO] Saved {idx} frames to {output_dir}")
 
 if __name__ == "__main__":
     import argparse
@@ -25,16 +25,16 @@ if __name__ == "__main__":
     parser.add_argument(
         "--video",
         type=str,
-        default="C:/Users/gbao2/OneDrive/Tài liệu/ai-video-search/VIDEO_AIC2024_P1/Videos_L01_a/video/L01_V001.mp4",
-        help="Đường dẫn file video (.mp4), ví dụ: .../VIDEO_AIC2024_P1/Videos_L01_a/video/L01_V001.mp4"
+        default="./data/sample.mp4",
+        help="Path to the input video (.mp4), for example: ./data/sample.mp4"
     )
-    parser.add_argument("--frames", type=str, help="Thư mục lưu frame (nếu muốn xuất frame)")
-    parser.add_argument("--scenes", type=str, help="File JSON lưu kết quả phân cảnh (nếu muốn)")
+    parser.add_argument("--frames", type=str, help="Directory where extracted frames will be saved")
+    parser.add_argument("--scenes", type=str, help="JSON file path for storing scene segmentation results")
     parser.add_argument(
         "--batch_folder",
         type=str,
-        default="C:/Users/gbao2/OneDrive/Tài liệu/ai-video-search/VIDEO_AIC2024_P1",
-        help="Phân cảnh toàn bộ video trong folder (nếu muốn), mặc định: VIDEO_AIC2024_P1 (tìm tất cả .mp4 trong các subfolder video/)"
+        default="./data",
+        help="Batch-segment all videos in the folder, defaulting to ./data and scanning video/ subfolders for .mp4 files"
     )
     args = parser.parse_args()
 
@@ -44,20 +44,20 @@ if __name__ == "__main__":
     if args.video and args.scenes:
         try:
             from scene_segmentation import SceneSegmenter
-            print("[DEBUG] Bắt đầu phân cảnh video...")
+            print("[DEBUG] Starting video scene segmentation...")
             segmenter = SceneSegmenter()
             scenes = segmenter.segment(args.video)
-            print("[DEBUG] Bắt đầu ghi file output...")
+            print("[DEBUG] Writing output file...")
             with open(args.scenes, "w", encoding="utf-8") as f:
                 json.dump(scenes, f, ensure_ascii=False, indent=2)
-            print(f"[INFO] Đã lưu kết quả phân cảnh vào {args.scenes}")
+            print(f"[INFO] Saved scene segmentation results to {args.scenes}")
         except Exception as e:
             print(f"[ERROR] {e}")
 
     if args.batch_folder and args.scenes:
         try:
             from scene_segmentation import SceneSegmenter
-            print("[DEBUG] Bắt đầu phân cảnh batch...")
+            print("[DEBUG] Starting batch scene segmentation...")
             segmenter = SceneSegmenter()
             segmenter.segment_videos_in_folder(args.batch_folder, output_json=args.scenes)
         except Exception as e:
@@ -65,8 +65,8 @@ if __name__ == "__main__":
 
 """
 Scene segmentation using TransNetV2.
-Input: Video file path hoặc thư mục chứa nhiều video
-Output: List of scenes với (scene_id, start_ts, end_ts) cho từng video, lưu ra file JSON nếu cần
+Input: a video file path or a folder containing multiple videos
+Output: a list of scenes with (scene_id, start_ts, end_ts) for each video, optionally saved to JSON
 """
 
 from typing import List, Dict
@@ -83,8 +83,8 @@ from glob import glob
 class SceneSegmenter:
     def __init__(self, model_path: str = None):
         """
-        Khởi tạo TransNetV2 model.
-        model_path: đường dẫn model nếu muốn custom, mặc định dùng pretrained.
+        Initialize the TransNetV2 model.
+        ``model_path`` can be provided to use a custom checkpoint; otherwise the pretrained model is used.
         """
         try:
             from transnetv2 import TransNetV2
@@ -95,7 +95,8 @@ class SceneSegmenter:
 
     def segment(self, video_path: str) -> List[Dict]:
         """
-        Phân cảnh 1 video, trả về list dict (scene_id, start_ts, end_ts)
+        Segment a single video and return a list of dictionaries
+        containing ``scene_id``, ``start_ts``, and ``end_ts``.
         """
         if not os.path.isfile(video_path):
             raise FileNotFoundError(f"Video not found: {video_path}")
@@ -119,11 +120,11 @@ class SceneSegmenter:
 
     def segment_videos_in_folder(self, folder_path: str, output_json: str = None, recursive: bool = True) -> Dict[str, List[Dict]]:
         """
-        Phân cảnh toàn bộ video mp4 trong folder (tìm tất cả file .mp4 trong các subfolder video/).
-        output_json: nếu truyền vào, lưu kết quả ra file JSON.
-        Return: dict {video_path: [scene_dict, ...]}
+        Segment all MP4 videos in a folder by scanning ``video/`` subfolders.
+        If ``output_json`` is provided, the combined results are saved to disk.
+        Returns ``{video_path: [scene_dict, ...]}``.
         """
-        # Tìm tất cả file .mp4 trong các subfolder video/ bên trong folder_path
+        # Find all .mp4 files inside nested video/ subfolders.
         pattern = os.path.join(folder_path, "Videos_*_a", "video", "*.mp4")
         video_files = glob(pattern, recursive=False)
         results = {}
@@ -142,7 +143,7 @@ class SceneSegmenter:
     def _extract_frames(self, video_path: str) -> np.ndarray:
         """
         Extract all frames from video as numpy array (N, H, W, 3).
-        Cảnh báo: Tốn RAM nếu video dài.
+        Warning: this can consume a large amount of RAM for long videos.
         """
         cap = cv2.VideoCapture(video_path)
         frames = []

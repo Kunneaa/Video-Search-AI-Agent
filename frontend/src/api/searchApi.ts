@@ -35,11 +35,11 @@ api.interceptors.response.use(
     
     // Handle specific error cases
     if (error.response?.status === 429) {
-      throw new Error('Quá nhiều yêu cầu. Vui lòng thử lại sau.');
+      throw new Error('Too many requests. Please try again later.');
     } else if (error.response?.status >= 500) {
-      throw new Error('Lỗi máy chủ. Vui lòng thử lại sau.');
+      throw new Error('Server error. Please try again later.');
     } else if (error.code === 'ECONNABORTED') {
-      throw new Error('Hết thời gian chờ. Vui lòng thử lại.');
+      throw new Error('Request timed out. Please try again.');
     }
     
     return Promise.reject(error);
@@ -141,18 +141,18 @@ export const performSearch = async (searchQuery: SearchQuery): Promise<SearchRes
     
     case 'image':
       if (!image) {
-        throw new Error('Cần có ảnh để tìm kiếm bằng hình ảnh');
+        throw new Error('An image file is required for image search');
       }
       return searchByImage(image, query, top_k, use_rag, filters);
     
     case 'audio':
       if (!audio) {
-        throw new Error('Cần có tệp âm thanh để tìm kiếm bằng giọng nói');
+        throw new Error('An audio file is required for voice search');
       }
       return searchByAudio(audio, query, top_k, use_rag, filters);
     
     default:
-      throw new Error(`Loại tìm kiếm không hỗ trợ: ${type}`);
+      throw new Error(`Unsupported search type: ${type}`);
   }
 };
 
@@ -372,7 +372,7 @@ export const exportFramesToCSV = async (options: CSVExportOptions): Promise<Blob
 
   const response = await api.post('/search/frames-cli/export-csv', form, {
     headers: { 'Content-Type': 'multipart/form-data' },
-    responseType: 'blob', // Quan trọng để nhận file
+    responseType: 'blob', // Required for file downloads
   });
 
   return response.data;

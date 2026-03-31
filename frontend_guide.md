@@ -1,7 +1,7 @@
-1. 1 Tab terminal :
-- cd backend
-- uvicorn app.main:app --reload
+1. Open one terminal tab:
+- `cd backend`
+- `uvicorn app.main:app --reload`
 
-2. 1 Tab terminal :
-- cd frontend
-- npm run dev
+2. Open another terminal tab:
+- `cd frontend`
+- `npm run dev`

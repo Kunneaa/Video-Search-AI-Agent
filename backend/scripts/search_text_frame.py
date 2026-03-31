@@ -546,9 +546,9 @@ def main():
                 query=etext,
                 top_k=30,
                 embedding_model=models,
-                asr_conf=0.0,  # Tắt ASR
-                ocr_conf=0.0,  # Bật OCR cho OCR queries
-                scene_score=0.0,  # Tắt Scene
+                asr_conf=0.0,  # Disable ASR
+                ocr_conf=0.0,  # Keep OCR-focused scoring for OCR queries
+                scene_score=0.0,  # Disable scene scoring
                 has_objects=False
             )
     else:
@@ -558,9 +558,9 @@ def main():
             query=etext,
             top_k=args.top_k,
             embedding_model=models,
-            asr_conf=0.0,  # Tắt ASR
-            ocr_conf=0.0,  # Tắt OCR
-            scene_score=0.0,  # Tắt Scene
+            asr_conf=0.0,  # Disable ASR
+            ocr_conf=0.0,  # Disable OCR-specific scoring
+            scene_score=0.0,  # Disable scene scoring
             has_objects=False
         )
     # Extract frame results (v2 format returns dict with "frames" and "objects" keys)

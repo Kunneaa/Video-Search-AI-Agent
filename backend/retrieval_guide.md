@@ -1,23 +1,33 @@
-1. Embedding : python embedding_model_2.py
+1. Build embeddings:
 
-2. Build FAISS index : python -c "from app.db.vector_db import build_and_save_indexes_v2; build_and_save_indexes_v2('data/embeddings_v2','data/faiss_index_v2')"
+```bash
+python embedding_model_2.py
+```
 
-3. Retrieval text->frame : python scripts/search_text_frame.py "Bien canh báo nguy hiem ve sat lo, phát sóng trên HTV9 HD lúc 06:31:31, có ticker chay phía duoi" --use-llm --embeddings-root data/embeddings_v2 --index-dir data/faiss_index_v2
+2. Build the FAISS index:
 
+```bash
+python -c "from app.db.vector_db import build_and_save_indexes_v2; build_and_save_indexes_v2('data/embeddings_v2','data/faiss_index_v2')"
+```
 
-# UPDATE RETRIEVAL INTEGRATED W FRONTEND GUILD
+3. Run text-to-frame retrieval:
 
-1. **At least you must have the media_info directory (storing links Youtube) in /data to Preview the YT video of resulted frames !**
+```bash
+python scripts/search_text_frame.py "warning sign about landslide risk shown on HTV9 HD at 06:31:31 with a ticker at the bottom" --use-llm --embeddings-root data/embeddings_v2 --index-dir data/faiss_index_v2
+```
 
-2. - In one terminal tab : cd backend -> uvicorn app.main:app --reload
+## Frontend Integration Notes
 
-   - In another terminal tab : cd frontend -> npm install (*not necessary if did it before*) -> npm run dev -> go to localhost:3000
+1. To preview YouTube videos for retrieved frames, make sure the `data/media_info` directory exists and contains the metadata links.
 
-3. ## In Section 1 : 
-   - Retrieval tab, enter English query (**must be English cuz i turned the LLM service off ^^**) -> (optionally) adjust attributes -> perform Search
+2. Run the services in separate terminals:
 
-   - After receiving results -> Click on image to trigger the Image Preview Modal (*IF YOU HAVE KEYFRAMES ^^*) or Click on "Preview Frame" button to trigger the Video Preview Modal to view the Youtube video of that frame (*IF YOU ACTUALLY HAVE MEDIA_INFO ^^*).
+- Terminal 1: `cd backend && uvicorn app.main:app --reload`
+- Terminal 2: `cd frontend && npm install && npm run dev`
 
+3. In the retrieval section:
 
-
-   > PEACE.
+- Enter an English query if the LLM service is disabled.
+- Adjust the optional controls as needed and run the search.
+- Click an image to open the image preview modal if keyframes are available.
+- Click `Preview Frame` to open the video preview modal if `media_info` is available.

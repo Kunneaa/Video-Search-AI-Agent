@@ -244,7 +244,7 @@ export const useUIStore = create<UIStore>()(
       (set, get) => ({
         sidebarOpen: false,
         theme: 'light',
-        language: 'vi',
+        language: 'en',
         notifications: [],
         
         setSidebarOpen: (open) => set({ sidebarOpen: open }),

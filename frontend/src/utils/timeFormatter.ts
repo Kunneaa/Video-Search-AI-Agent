@@ -25,14 +25,14 @@ export const formatTime = (seconds: number, showHours: boolean = false): string 
  */
 export const formatDuration = (seconds: number): string => {
   if (seconds < 60) {
-    return `${Math.floor(seconds)} giây`;
+    return `${Math.floor(seconds)} seconds`;
   } else if (seconds < 3600) {
     const minutes = Math.floor(seconds / 60);
-    return `${minutes} phút`;
+    return `${minutes} minutes`;
   } else {
     const hours = Math.floor(seconds / 3600);
     const minutes = Math.floor((seconds % 3600) / 60);
-    return `${hours} giờ ${minutes} phút`;
+    return `${hours} hours ${minutes} minutes`;
   }
 };
 
@@ -49,7 +49,7 @@ export const formatTimeRange = (startTime: number, endTime: number): string => {
 };
 
 /**
- * Convert timestamp to relative time (e.g., "2 phút trước")
+ * Convert timestamp to relative time (e.g., "2 minutes ago")
  * @param timestamp - Date timestamp
  * @returns Relative time string
  */
@@ -59,27 +59,27 @@ export const formatRelativeTime = (timestamp: Date | number): string => {
   const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
   if (diffInSeconds < 60) {
-    return 'Vừa xong';
+    return 'Just now';
   } else if (diffInSeconds < 3600) {
     const minutes = Math.floor(diffInSeconds / 60);
-    return `${minutes} phút trước`;
+    return `${minutes} minutes ago`;
   } else if (diffInSeconds < 86400) {
     const hours = Math.floor(diffInSeconds / 3600);
-    return `${hours} giờ trước`;
+    return `${hours} hours ago`;
   } else if (diffInSeconds < 2592000) {
     const days = Math.floor(diffInSeconds / 86400);
-    return `${days} ngày trước`;
+    return `${days} days ago`;
   } else if (diffInSeconds < 31536000) {
     const months = Math.floor(diffInSeconds / 2592000);
-    return `${months} tháng trước`;
+    return `${months} months ago`;
   } else {
     const years = Math.floor(diffInSeconds / 31536000);
-    return `${years} năm trước`;
+    return `${years} years ago`;
   }
 };
 
 /**
- * Format date in Vietnamese locale
+ * Format date in English locale
  * @param date - Date to format
  * @param options - Intl.DateTimeFormatOptions
  * @returns Formatted date string
@@ -93,17 +93,17 @@ export const formatDate = (
   }
 ): string => {
   const dateObj = date instanceof Date ? date : new Date(date);
-  return dateObj.toLocaleDateString('vi-VN', options);
+  return dateObj.toLocaleDateString('en-US', options);
 };
 
 /**
- * Format date and time in Vietnamese locale
+ * Format date and time in English locale
  * @param date - Date to format
  * @returns Formatted date and time string
  */
 export const formatDateTime = (date: Date | number): string => {
   const dateObj = date instanceof Date ? date : new Date(date);
-  return dateObj.toLocaleString('vi-VN', {
+  return dateObj.toLocaleString('en-US', {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -165,13 +165,13 @@ export const getTimeOfDay = (timestamp: Date | number): string => {
   const hour = date.getHours();
 
   if (hour >= 5 && hour < 12) {
-    return 'Sáng';
+    return 'Morning';
   } else if (hour >= 12 && hour < 17) {
-    return 'Chiều';
+    return 'Afternoon';
   } else if (hour >= 17 && hour < 19) {
-    return 'Tối';
+    return 'Evening';
   } else {
-    return 'Đêm';
+    return 'Night';
   }
 };
 
@@ -233,13 +233,13 @@ export const formatTimeForAccessibility = (seconds: number): string => {
   const parts: string[] = [];
   
   if (hours > 0) {
-    parts.push(`${hours} giờ`);
+    parts.push(`${hours} hours`);
   }
   if (minutes > 0) {
-    parts.push(`${minutes} phút`);
+    parts.push(`${minutes} minutes`);
   }
   if (secs > 0 || parts.length === 0) {
-    parts.push(`${secs} giây`);
+    parts.push(`${secs} seconds`);
   }
 
   return parts.join(' ');

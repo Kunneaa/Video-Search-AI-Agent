@@ -83,7 +83,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       const handlePause = () => setIsPlaying(false);
       const handleWaiting = () => setBuffering(true);
       const handleCanPlay = () => setBuffering(false);
-      const handleError = () => setError('Không thể phát video');
+      const handleError = () => setError('Unable to play video');
 
       video.addEventListener('loadedmetadata', handleLoadedMetadata);
       video.addEventListener('timeupdate', handleTimeUpdate);
@@ -266,7 +266,7 @@ Score: ${Math.round(scene.score * 100)}%`;
                   onClick={() => window.location.reload()}
                   className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
                 >
-                  Thử lại
+                  Retry
                 </button>
               </div>
             </div>
@@ -436,7 +436,7 @@ Score: ${Math.round(scene.score * 100)}%`;
               >
                 <div className="p-4">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold">Thông tin Scene</h3>
+                    <h3 className="text-lg font-semibold">Scene details</h3>
                     <button
                       onClick={() => setShowMetadata(false)}
                       className="p-1 hover:bg-gray-200 rounded"
@@ -448,12 +448,12 @@ Score: ${Math.round(scene.score * 100)}%`;
                   {/* Scene Info */}
                   <div className="space-y-4">
                     <div>
-                      <h4 className="font-medium text-gray-900 mb-2">Mô tả</h4>
+                      <h4 className="font-medium text-gray-900 mb-2">Description</h4>
                       <p className="text-sm text-gray-700">{scene.scene_description}</p>
                     </div>
 
                     <div>
-                      <h4 className="font-medium text-gray-900 mb-2">Thời gian</h4>
+                      <h4 className="font-medium text-gray-900 mb-2">Time</h4>
                       <div className="flex items-center text-sm text-gray-700">
                         <Clock size={14} className="mr-2" />
                         {formatTime(scene.start_time)} - {formatTime(scene.end_time)} ({scene.duration}s)
@@ -473,7 +473,7 @@ Score: ${Math.round(scene.score * 100)}%`;
                     )}
 
                     <div>
-                      <h4 className="font-medium text-gray-900 mb-2">Đối tượng phát hiện</h4>
+                      <h4 className="font-medium text-gray-900 mb-2">Detected objects</h4>
                       <div className="flex flex-wrap gap-1">
                         {scene.detected_objects.map((object, idx) => (
                           <span
@@ -488,7 +488,7 @@ Score: ${Math.round(scene.score * 100)}%`;
                     </div>
 
                     <div>
-                      <h4 className="font-medium text-gray-900 mb-2">Điểm số</h4>
+                      <h4 className="font-medium text-gray-900 mb-2">Scores</h4>
                       <div className="space-y-2">
                         <div className="flex items-center justify-between text-sm">
                           <span>Cross-encoder:</span>
@@ -503,7 +503,7 @@ Score: ${Math.round(scene.score * 100)}%`;
                           <span>{Math.round(scene.metadata.quality_score * 100)}%</span>
                         </div>
                         <div className="flex items-center justify-between text-sm font-medium">
-                          <span>Tổng cộng:</span>
+                          <span>Total:</span>
                           <span>{Math.round(scene.score * 100)}%</span>
                         </div>
                       </div>
@@ -511,7 +511,7 @@ Score: ${Math.round(scene.score * 100)}%`;
 
                     {scene.metadata.location && (
                       <div>
-                        <h4 className="font-medium text-gray-900 mb-2">Vị trí</h4>
+                        <h4 className="font-medium text-gray-900 mb-2">Location</h4>
                         <div className="flex items-center text-sm text-gray-700">
                           <MapPin size={14} className="mr-2" />
                           {scene.metadata.location}
@@ -527,14 +527,14 @@ Score: ${Math.round(scene.score * 100)}%`;
                           className="flex-1 flex items-center justify-center px-3 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
                         >
                           <Copy size={14} className="mr-2" />
-                          Sao chép
+                          Copy
                         </button>
                         <button
                           onClick={shareScene}
                           className="flex-1 flex items-center justify-center px-3 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
                         >
                           <Share2 size={14} className="mr-2" />
-                          Chia sẻ
+                          Share
                         </button>
                       </div>
                     </div>

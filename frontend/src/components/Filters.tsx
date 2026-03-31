@@ -152,7 +152,7 @@ export const Filters: React.FC<FiltersProps> = ({
                   <Search size={16} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
                   <input
                     type="text"
-                    placeholder={`Tìm kiếm ${title.toLowerCase()}...`}
+                    placeholder={`Search ${title.toLowerCase()}...`}
                     value={searchTerms[section] || ''}
                     onChange={(e) => setSearchTerms(prev => ({ ...prev, [section]: e.target.value }))}
                     className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
@@ -182,7 +182,7 @@ export const Filters: React.FC<FiltersProps> = ({
                     })
                   ) : (
                     <div className="text-sm text-gray-500 text-center py-4">
-                      Không tìm thấy kết quả
+                      No matches found
                     </div>
                   )}
                 </div>
@@ -194,13 +194,13 @@ export const Filters: React.FC<FiltersProps> = ({
                       onClick={() => updateFilter(key, filteredOptions)}
                       className="text-xs text-primary-600 hover:text-primary-700"
                     >
-                      Chọn tất cả
+                      Select all
                     </button>
                     <button
                       onClick={() => updateFilter(key, [])}
                       className="text-xs text-gray-500 hover:text-gray-700"
                     >
-                      Bỏ chọn tất cả
+                      Clear selection
                     </button>
                   </div>
                 )}
@@ -220,7 +220,7 @@ export const Filters: React.FC<FiltersProps> = ({
         className="flex items-center space-x-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
       >
         <Sliders size={16} />
-        <span className="font-medium">Bộ lọc</span>
+        <span className="font-medium">Filters</span>
         {getActiveFilterCount() > 0 && (
           <span className="bg-primary-600 text-white text-xs px-2 py-1 rounded-full">
             {getActiveFilterCount()}
@@ -241,7 +241,7 @@ export const Filters: React.FC<FiltersProps> = ({
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
               <div className="flex items-center space-x-2">
                 <Filter size={16} />
-                <span className="font-semibold text-gray-900">Bộ lọc tìm kiếm</span>
+                <span className="font-semibold text-gray-900">Search filters</span>
               </div>
               <div className="flex items-center space-x-2">
                 {getActiveFilterCount() > 0 && (
@@ -249,7 +249,7 @@ export const Filters: React.FC<FiltersProps> = ({
                     onClick={clearAllFilters}
                     className="text-xs text-gray-500 hover:text-gray-700"
                   >
-                    Xóa tất cả
+                    Clear all
                   </button>
                 )}
                 <button
@@ -265,7 +265,7 @@ export const Filters: React.FC<FiltersProps> = ({
             <div className="max-h-96 overflow-y-auto">
               {/* Objects */}
               {renderFilterSection(
-                'Đối tượng',
+                'Objects',
                 'objects',
                 options.objects,
                 <Tag size={16} className="text-blue-500" />,
@@ -274,7 +274,7 @@ export const Filters: React.FC<FiltersProps> = ({
 
               {/* Locations */}
               {renderFilterSection(
-                'Địa điểm',
+                'Locations',
                 'locations',
                 options.locations,
                 <MapPin size={16} className="text-green-500" />,
@@ -283,7 +283,7 @@ export const Filters: React.FC<FiltersProps> = ({
 
               {/* Time of Day */}
               {renderFilterSection(
-                'Thời gian trong ngày',
+                'Time of day',
                 'time_of_day',
                 options.time_of_day,
                 <Clock size={16} className="text-orange-500" />,
@@ -292,7 +292,7 @@ export const Filters: React.FC<FiltersProps> = ({
 
               {/* Weather */}
               {renderFilterSection(
-                'Thời tiết',
+                'Weather',
                 'weather',
                 options.weather,
                 <Cloud size={16} className="text-gray-500" />,
@@ -307,7 +307,7 @@ export const Filters: React.FC<FiltersProps> = ({
                 >
                   <div className="flex items-center space-x-3">
                     <Calendar size={16} className="text-purple-500" />
-                    <span className="font-medium text-gray-900">Khoảng thời gian</span>
+                    <span className="font-medium text-gray-900">Date range</span>
                     {filters.date_range && (
                       <span className="bg-primary-100 text-primary-600 text-xs px-2 py-1 rounded-full">
                         1
@@ -329,7 +329,7 @@ export const Filters: React.FC<FiltersProps> = ({
                         <div className="space-y-3">
                           <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">
-                              Từ ngày
+                              From
                             </label>
                             <input
                               type="date"
@@ -344,7 +344,7 @@ export const Filters: React.FC<FiltersProps> = ({
                           </div>
                           <div>
                             <label className="block text-sm font-medium text-gray-700 mb-1">
-                              Đến ngày
+                              To
                             </label>
                             <input
                               type="date"
@@ -362,7 +362,7 @@ export const Filters: React.FC<FiltersProps> = ({
                               onClick={() => updateDateRange(null, null)}
                               className="text-xs text-red-600 hover:text-red-700"
                             >
-                              Xóa khoảng thời gian
+                              Clear date range
                             </button>
                           )}
                         </div>
@@ -376,12 +376,12 @@ export const Filters: React.FC<FiltersProps> = ({
             {/* Footer */}
             <div className="p-4 border-t border-gray-200 bg-gray-50">
               <div className="flex items-center justify-between text-sm text-gray-600">
-                <span>{getActiveFilterCount()} bộ lọc đang hoạt động</span>
+                <span>{getActiveFilterCount()} active filters</span>
                 <button
                   onClick={clearAllFilters}
                   className="text-primary-600 hover:text-primary-700 font-medium"
                 >
-                  Xóa tất cả
+                  Clear all
                 </button>
               </div>
             </div>

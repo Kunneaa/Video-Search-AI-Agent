@@ -83,11 +83,11 @@ export const SearchResults: React.FC = () => {
       
       addNotification({
         type: 'success',
-        message: `Tìm thấy ${result.total_results} kết quả trong ${result.search_time.toFixed(2)}s`
+        message: `Found ${result.total_results} results in ${result.search_time.toFixed(2)}s`
       });
 
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Có lỗi xảy ra khi tìm kiếm';
+      const errorMessage = error instanceof Error ? error.message : 'An error occurred while searching';
       setError(errorMessage);
       addNotification({
         type: 'error',
@@ -177,7 +177,7 @@ export const SearchResults: React.FC = () => {
                 <ArrowLeft size={20} />
               </button>
               <h1 className="text-lg font-semibold text-gray-900">
-                Kết quả tìm kiếm
+                Search results
               </h1>
             </div>
 
@@ -186,7 +186,7 @@ export const SearchResults: React.FC = () => {
               <SearchBar
                 onSearch={handleSearch}
                 isLoading={isLoading}
-                placeholder="Tìm kiếm lại..."
+                placeholder="Search again..."
               />
             </div>
 
@@ -231,7 +231,7 @@ export const SearchResults: React.FC = () => {
                 <div className="flex items-center space-x-2">
                   <CheckCircle className="text-green-500" size={20} />
                   <span className="text-lg font-semibold text-gray-900">
-                    {stats.totalResults.toLocaleString()} kết quả
+                    {stats.totalResults.toLocaleString()} results
                   </span>
                 </div>
                 <div className="flex items-center space-x-2 text-sm text-gray-500">
@@ -251,9 +251,9 @@ export const SearchResults: React.FC = () => {
                     onChange={(e) => setLocalSortBy(e.target.value as any)}
                     className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
                   >
-                    <option value="relevance">Độ liên quan</option>
-                    <option value="time">Thời gian</option>
-                    <option value="quality">Chất lượng</option>
+                    <option value="relevance">Relevance</option>
+                    <option value="time">Time</option>
+                    <option value="quality">Quality</option>
                   </select>
                   <button
                     onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
@@ -277,7 +277,7 @@ export const SearchResults: React.FC = () => {
             {/* Active Filters Display */}
             {Object.keys(activeFilters).length > 0 && (
               <div className="flex items-center space-x-2 flex-wrap">
-                <span className="text-sm text-gray-500">Bộ lọc:</span>
+                <span className="text-sm text-gray-500">Filters:</span>
                 {activeFilters.objects?.map((obj, idx) => (
                   <span
                     key={`obj-${idx}`}
@@ -318,7 +318,7 @@ export const SearchResults: React.FC = () => {
                   onClick={() => handleFiltersChange({})}
                   className="text-xs text-red-600 hover:text-red-700"
                 >
-                  Xóa tất cả
+                  Clear all
                 </button>
               </div>
             )}
@@ -335,7 +335,7 @@ export const SearchResults: React.FC = () => {
             <div className="flex items-center space-x-3">
               <AlertCircle className="text-red-500" size={20} />
               <div>
-                <h3 className="text-red-800 font-medium">Lỗi tìm kiếm</h3>
+                <h3 className="text-red-800 font-medium">Search error</h3>
                 <p className="text-red-700">{error}</p>
               </div>
             </div>
@@ -351,7 +351,7 @@ export const SearchResults: React.FC = () => {
           >
             <div className="text-center">
               <RefreshCw className="animate-spin text-primary-600 mx-auto mb-4" size={32} />
-              <p className="text-gray-600">Đang tìm kiếm...</p>
+              <p className="text-gray-600">Searching...</p>
             </div>
           </motion.div>
         )}
@@ -387,16 +387,16 @@ export const SearchResults: React.FC = () => {
               >
                 <Info className="text-gray-400 mx-auto mb-4" size={48} />
                 <h3 className="text-lg font-medium text-gray-900 mb-2">
-                  Không tìm thấy kết quả
+                  No results found
                 </h3>
                 <p className="text-gray-600 mb-6">
-                  Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc để có kết quả tốt hơn
+                  Try a different search term or adjust the filters for better results
                 </p>
                 <button
                   onClick={() => handleFiltersChange({})}
                   className="bg-primary-600 text-white px-6 py-2 rounded-lg hover:bg-primary-700 transition-colors"
                 >
-                  Xóa bộ lọc
+                  Clear filters
                 </button>
               </motion.div>
             )}
@@ -416,7 +416,7 @@ export const SearchResults: React.FC = () => {
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">
-                  Câu trả lời AI
+                  AI answer
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
                   {searchResults.rag_answer}

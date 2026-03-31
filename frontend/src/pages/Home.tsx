@@ -66,11 +66,11 @@ export const Home: React.FC = () => {
       // Show success notification
       addNotification({
         type: 'success',
-        message: `Tìm thấy ${result.total_results} kết quả trong ${result.search_time.toFixed(2)}s`
+        message: `Found ${result.total_results} results in ${result.search_time.toFixed(2)}s`
       });
 
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Có lỗi xảy ra khi tìm kiếm';
+      const errorMessage = error instanceof Error ? error.message : 'An error occurred while searching';
       setError(errorMessage);
       addNotification({
         type: 'error',
@@ -84,44 +84,44 @@ export const Home: React.FC = () => {
 
   // Example searches
   const exampleSearches = [
-    { query: 'người đi bộ trên đường', type: 'text', icon: Search },
-    { query: 'xe hơi đang chạy', type: 'text', icon: Search },
-    { query: 'cảnh thành phố về đêm', type: 'text', icon: Search },
-    { query: 'tiếng còi xe', type: 'audio', icon: Mic },
-    { query: 'hình ảnh biển', type: 'image', icon: Image },
+    { query: 'pedestrians walking on a street', type: 'text', icon: Search },
+    { query: 'a car driving through traffic', type: 'text', icon: Search },
+    { query: 'city skyline at night', type: 'text', icon: Search },
+    { query: 'car horn sound', type: 'audio', icon: Mic },
+    { query: 'beach image', type: 'image', icon: Image },
   ];
 
   // Features
   const features = [
     {
       icon: Search,
-      title: 'Tìm kiếm đa phương tiện',
-      description: 'Hỗ trợ tìm kiếm bằng văn bản, hình ảnh và giọng nói tiếng Việt'
+      title: 'Multimodal Search',
+      description: 'Search with text, images, and voice queries'
     },
     {
       icon: Zap,
-      title: 'Tốc độ cao',
-      description: 'Tìm kiếm nhanh chóng với công nghệ AI tiên tiến'
+      title: 'High Speed',
+      description: 'Fast retrieval powered by modern AI pipelines'
     },
     {
       icon: Star,
-      title: 'Độ chính xác cao',
-      description: 'Kết quả tìm kiếm chính xác với thuật toán re-ranking thông minh'
+      title: 'High Accuracy',
+      description: 'Better ranking with semantic scoring and re-ranking'
     },
     {
       icon: Shield,
-      title: 'Bảo mật tuyệt đối',
-      description: 'Dữ liệu được xử lý hoàn toàn offline, đảm bảo quyền riêng tư'
+      title: 'Privacy First',
+      description: 'Designed for offline-friendly processing and private datasets'
     },
     {
       icon: Globe,
-      title: 'Tối ưu cho tiếng Việt',
-      description: 'Được thiết kế đặc biệt cho ngôn ngữ và văn hóa Việt Nam'
+      title: 'Vietnamese Aware',
+      description: 'Built with Vietnamese text normalization and retrieval in mind'
     },
     {
       icon: Play,
-      title: 'Xem trước video',
-      description: 'Xem trước các cảnh video với thời gian chính xác'
+      title: 'Video Preview',
+      description: 'Preview scenes with accurate timestamps and metadata'
     }
   ];
 
@@ -142,7 +142,7 @@ export const Home: React.FC = () => {
               </div>
               <div className="hidden md:flex items-center space-x-1 text-sm text-gray-500">
                 <span>•</span>
-                <span>Hệ thống tìm kiếm video thông minh</span>
+                <span>Intelligent video retrieval system</span>
               </div>
             </div>
 
@@ -174,9 +174,9 @@ export const Home: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-6xl font-bold text-gray-900 mb-6"
           >
-            Tìm kiếm video
+            Search video
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-accent-600">
-              {' '}thông minh
+              {' '}smarter
             </span>
           </motion.h1>
           
@@ -186,8 +186,8 @@ export const Home: React.FC = () => {
             transition={{ delay: 0.1 }}
             className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto"
           >
-            Khám phá kho video khổng lồ với công nghệ AI tiên tiến. 
-            Tìm kiếm bằng văn bản, hình ảnh hoặc giọng nói tiếng Việt.
+            Explore large-scale video collections with AI-powered retrieval.
+            Search using text, images, or voice.
           </motion.p>
 
           {/* Search Bar */}
@@ -200,7 +200,7 @@ export const Home: React.FC = () => {
             <SearchBar
               onSearch={handleSearch}
               isLoading={isLoading}
-              placeholder="Tìm kiếm video bằng văn bản, hình ảnh hoặc giọng nói..."
+              placeholder="Search videos with text, image, or voice..."
             />
           </motion.div>
         </div>
@@ -279,7 +279,7 @@ export const Home: React.FC = () => {
           className="mb-16"
         >
           <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-            Thử ngay với các ví dụ
+            Try these examples
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {exampleSearches.map((example, index) => {
@@ -303,8 +303,8 @@ export const Home: React.FC = () => {
                         {example.query}
                       </p>
                       <p className="text-sm text-gray-500">
-                        {example.type === 'text' ? 'Tìm kiếm văn bản' : 
-                         example.type === 'image' ? 'Tìm kiếm hình ảnh' : 'Tìm kiếm âm thanh'}
+                        {example.type === 'text' ? 'Text search' : 
+                         example.type === 'image' ? 'Image search' : 'Audio search'}
                       </p>
                     </div>
                     <ArrowRight className="text-gray-400 group-hover:text-primary-600 transition-colors" size={16} />
@@ -323,7 +323,7 @@ export const Home: React.FC = () => {
           className="mb-16"
         >
           <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
-            Tính năng nổi bật
+            Highlights
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feature, index) => {
@@ -357,7 +357,7 @@ export const Home: React.FC = () => {
             className="mb-16"
           >
             <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-              Tìm kiếm gần đây
+              Recent searches
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {searchHistory.slice(0, 6).map((item) => (
@@ -374,7 +374,7 @@ export const Home: React.FC = () => {
                     <div className="flex items-center space-x-2">
                       <Clock className="text-gray-400" size={14} />
                       <span className="text-sm text-gray-500">
-                        {new Date(item.timestamp).toLocaleDateString('vi-VN')}
+                        {new Date(item.timestamp).toLocaleDateString('en-US')}
                       </span>
                     </div>
                     <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
@@ -385,7 +385,7 @@ export const Home: React.FC = () => {
                     {item.query}
                   </p>
                   <p className="text-sm text-gray-500 mt-1">
-                    {item.resultCount} kết quả
+                    {item.resultCount} results
                   </p>
                 </button>
               ))}
@@ -402,16 +402,16 @@ export const Home: React.FC = () => {
         >
           <div className="bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl p-8 text-white">
             <h2 className="text-2xl font-bold mb-4">
-              Bắt đầu tìm kiếm ngay hôm nay
+              Start searching today
             </h2>
             <p className="text-lg mb-6 opacity-90">
-              Khám phá kho video khổng lồ với công nghệ AI tiên tiến
+              Explore large video archives with an AI-assisted workflow
             </p>
             <button
               onClick={() => document.getElementById('search-bar')?.scrollIntoView({ behavior: 'smooth' })}
               className="bg-white text-primary-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
             >
-              Tìm kiếm ngay
+              Search now
             </button>
           </div>
         </motion.div>

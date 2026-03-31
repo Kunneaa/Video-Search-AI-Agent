@@ -28,7 +28,7 @@ export const FramesCliDemo: React.FC = () => {
 
   const onExportCSV = async () => {
     if (!query.trim()) {
-      setError('Vui lòng nhập từ khóa tìm kiếm trước khi xuất CSV');
+      setError('Please enter a search query before exporting CSV');
       return;
     }
 
@@ -45,7 +45,7 @@ export const FramesCliDemo: React.FC = () => {
       
       await searchAndExportCSV(exportOptions);
       
-      setSuccessMessage(`Đã xuất CSV thành công! File đã được tải về thư mục Downloads.`);
+      setSuccessMessage('CSV exported successfully. The file has been downloaded to your Downloads folder.');
       
       // Auto-hide success message after 5 seconds
       setTimeout(() => {
@@ -69,7 +69,7 @@ export const FramesCliDemo: React.FC = () => {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Nhập từ khóa tìm kiếm..."
+              placeholder="Enter a search query..."
               className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
             <div className="flex items-center gap-2">
@@ -92,27 +92,27 @@ export const FramesCliDemo: React.FC = () => {
                 {isLoading ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    Đang tìm...
+                    Searching...
                   </>
                 ) : (
-                  'Tìm kiếm'
+                  'Search'
                 )}
               </button>
               <button
                 onClick={onExportCSV}
                 disabled={isExporting || !query.trim()}
                 className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 flex items-center gap-2"
-                title="Xuất kết quả ra file CSV"
+                title="Export results to CSV"
               >
                 {isExporting ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    Đang xuất...
+                    Exporting...
                   </>
                 ) : (
                   <>
                     <Download size={16} />
-                    Xuất CSV
+                    Export CSV
                   </>
                 )}
               </button>
@@ -137,7 +137,7 @@ export const FramesCliDemo: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-3">
               <p className="text-sm text-gray-600">
-                Tìm thấy {data.total_results} kết quả trong {data.search_time.toFixed(2)}s
+                Found {data.total_results} results in {data.search_time.toFixed(2)}s
               </p>
               <div className="flex items-center gap-2 text-sm text-gray-500">
                 <FileSpreadsheet size={16} />
@@ -172,5 +172,4 @@ export const FramesCliDemo: React.FC = () => {
     </div>
   );
 };
-
 

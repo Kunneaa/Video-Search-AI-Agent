@@ -100,7 +100,7 @@ class RAGService:
         if caption:
             self._cache_caption(cache_key, caption)
             return caption
-        return "Không thể mô tả nội dung hình ảnh"
+        return "Unable to describe the image content"
     
     def _generate_object_captions(self, video_id: str, frame_idx: int) -> List[Dict[str, Any]]:
         """Generate BLIP captions for objects in frame"""
@@ -128,7 +128,7 @@ class RAGService:
                     if caption:
                         self._cache_caption(cache_key, caption)
                     else:
-                        caption = "Không thể mô tả đối tượng"
+                        caption = "Unable to describe the object"
                 
                 obj_captions.append({
                     'doi_tuong': obj_id,
@@ -205,28 +205,28 @@ class RAGService:
         context_parts = []
         
         # Frame caption
-        context_parts.append(f"Caption khung hình: {frame_caption}")
+        context_parts.append(f"Frame caption: {frame_caption}")
         
         # Object captions
         if obj_captions:
             obj_parts = []
             for obj in obj_captions:
-                obj_part = f"Đối tượng {obj['doi_tuong']} ({obj['ten_doi_tuong']}): {obj['mo_ta']}"
+                obj_part = f"Object {obj['doi_tuong']} ({obj['ten_doi_tuong']}): {obj['mo_ta']}"
                 obj_parts.append(obj_part)
-            context_parts.append("Caption các đối tượng của frame:\n" + "\n".join(obj_parts))
+            context_parts.append("Object captions for the frame:\n" + "\n".join(obj_parts))
         
         # ASR text
         if frame_data.get('asr_text'):
-            context_parts.append(f"Lời nói (ASR): {frame_data['asr_text']}")
+            context_parts.append(f"Speech (ASR): {frame_data['asr_text']}")
         
         # OCR texts
         if frame_data.get('ocr_texts'):
             ocr_text = " ".join(frame_data['ocr_texts']) if isinstance(frame_data['ocr_texts'], list) else frame_data['ocr_texts']
-            context_parts.append(f"Văn bản trong hình (OCR): {ocr_text}")
+            context_parts.append(f"Text in image (OCR): {ocr_text}")
         
         # Scene label
         # if frame_data.get('scene_label'):
-        #     context_parts.append(f"Nhãn cảnh: {frame_data['scene_label']}")
+        #     context_parts.append(f"Scene label: {frame_data['scene_label']}")
         
         return "\n\n".join(context_parts)
     
@@ -276,7 +276,7 @@ class RAGService:
                 logger.info(f"Frame caption: {frame_caption}")
             else:
                 logger.warning(f"Frame not found: {frame_path}")
-                frame_caption = "Không tìm thấy hình ảnh"
+                frame_caption = "Image not found"
             
             # Step 2: Generate object captions
             obj_captions = self._generate_object_captions(video_id, int(frame_idx))

@@ -55,7 +55,7 @@ const Notification: React.FC<{
         <div className="flex-1">
           <p className="text-sm font-medium">{message}</p>
           <p className="text-xs opacity-75 mt-1">
-            {timestamp.toLocaleTimeString('vi-VN')}
+            {timestamp.toLocaleTimeString('en-US')}
           </p>
         </div>
         <button
@@ -127,19 +127,19 @@ const Header: React.FC = () => {
               href="/"
               className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
-              Trang chủ
+              Home
             </a>
             <a
               href="/search"
               className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
-              Tìm kiếm
+              Search
             </a>
             <a
               href="/about"
               className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
             >
-              Giới thiệu
+              About
             </a>
           </nav>
 
@@ -149,7 +149,7 @@ const Header: React.FC = () => {
             <button
               onClick={toggleLanguage}
               className="p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-              title="Chuyển đổi ngôn ngữ"
+              title="Toggle language"
             >
               <Globe size={20} />
             </button>
@@ -158,7 +158,7 @@ const Header: React.FC = () => {
             <button
               onClick={toggleTheme}
               className="p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-              title="Chuyển đổi giao diện"
+              title="Toggle theme"
             >
               {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
             </button>
@@ -167,7 +167,7 @@ const Header: React.FC = () => {
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
               className="p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
-              title="Cài đặt"
+              title="Settings"
             >
               <Settings size={20} />
             </button>
@@ -207,7 +207,7 @@ const Sidebar: React.FC = () => {
           >
             <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
               <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Cài đặt
+                Settings
               </h2>
               <button
                 onClick={() => setSidebarOpen(false)}
@@ -222,14 +222,14 @@ const Sidebar: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="font-medium text-gray-900 dark:text-white">
-                    Lịch sử tìm kiếm
+                    Search history
                   </h3>
                   {searchHistory.length > 0 && (
                     <button
                       onClick={clearHistory}
                       className="text-sm text-red-600 hover:text-red-700"
                     >
-                      Xóa tất cả
+                      Clear all
                     </button>
                   )}
                 </div>
@@ -245,13 +245,13 @@ const Sidebar: React.FC = () => {
                           {item.query}
                         </p>
                         <p className="text-xs text-gray-500 dark:text-gray-400">
-                          {new Date(item.timestamp).toLocaleDateString('vi-VN')} • {item.type}
+                          {new Date(item.timestamp).toLocaleDateString('en-US')} • {item.type}
                         </p>
                       </div>
                     ))
                   ) : (
                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                      Chưa có lịch sử tìm kiếm
+                      No search history yet
                     </p>
                   )}
                 </div>
@@ -260,12 +260,12 @@ const Sidebar: React.FC = () => {
               {/* System Info */}
               <div>
                 <h3 className="font-medium text-gray-900 dark:text-white mb-3">
-                  Thông tin hệ thống
+                  System information
                 </h3>
                 <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                  <p>Phiên bản: 1.0.0</p>
-                  <p>Ngôn ngữ: Tiếng Việt</p>
-                  <p>Chế độ: Offline</p>
+                  <p>Version: 1.0.0</p>
+                  <p>Language: {language === 'en' ? 'English' : 'Vietnamese'}</p>
+                  <p>Mode: Offline</p>
                 </div>
               </div>
             </div>

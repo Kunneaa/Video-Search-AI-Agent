@@ -16,7 +16,7 @@ class BLIPCaptionService:
         self._load_model()
     
     def _load_model(self):
-        """Load BLIP model for Vietnamese captioning"""
+        """Load the BLIP model used for image captioning."""
         try:
             logger.info("Loading BLIP model...")
             
@@ -37,14 +37,14 @@ class BLIPCaptionService:
     
     def generate_caption(self, image_path: str, max_length: int = 200) -> Optional[str]:
         """
-        Generate Vietnamese caption for an image using BLIP
+        Generate a caption for an image using BLIP
         
         Args:
             image_path: Path to the image file
             max_length: Maximum length of generated caption
             
         Returns:
-            Vietnamese caption or None if error
+            Generated caption or None if an error occurs
         """
         try:
             if not os.path.exists(image_path):
@@ -92,7 +92,7 @@ class BLIPCaptionService:
             
             # Ensure it's not empty
             if not caption or caption.strip() == "":
-                caption = "Không thể mô tả nội dung hình ảnh"
+                caption = "Unable to describe the image content"
             
             logger.info(f"Generated caption for {image_path}: {caption}")
             return caption

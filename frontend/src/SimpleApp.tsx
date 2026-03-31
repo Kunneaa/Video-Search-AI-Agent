@@ -53,7 +53,7 @@ export const SimpleApp: React.FC = () => {
 
   const doExportCSV = async () => {
     if (!data || !data.results || data.results.length === 0) {
-      setError('Không có kết quả để xuất CSV. Vui lòng tìm kiếm trước.');
+      setError('No results available for CSV export. Please run a search first.');
       return;
     }
 
@@ -69,7 +69,7 @@ export const SimpleApp: React.FC = () => {
       // Download the CSV file
       downloadCSVFile(csvContent, filename);
       
-      setSuccessMessage(`✅ Đã xuất CSV thành công! File: ${filename}`);
+      setSuccessMessage(`CSV exported successfully. File: ${filename}`);
       
       // Auto-hide success message after 5 seconds
       setTimeout(() => {
@@ -238,7 +238,7 @@ export const SimpleApp: React.FC = () => {
                   value={csvFilename}
                   onChange={(e) => setCsvFilename(e.target.value)}
                   placeholder="Filename (optional)"
-                  title="Tên file CSV (tùy chọn)"
+                  title="Optional CSV filename"
                   style={{ width: 200, padding: '10px 12px', border: '1px solid #d1d5db', borderRadius: 8 }}
                 />
                 <button
@@ -252,7 +252,7 @@ export const SimpleApp: React.FC = () => {
                   onClick={doExportCSV}
                   disabled={isExporting || !data || !data.results || data.results.length === 0}
                   style={{ padding: '10px 16px', background: '#16a34a', color: '#fff', border: 0, borderRadius: 8, cursor: 'pointer', opacity: isExporting || !data || !data.results || data.results.length === 0 ? 0.6 : 1 }}
-                  title="Xuất kết quả đã tìm kiếm ra file CSV"
+                  title="Export the current search results to CSV"
                 >
                   {isExporting ? 'Exporting...' : '📄 Export CSV'}
                 </button>
@@ -566,5 +566,4 @@ export const SimpleApp: React.FC = () => {
     </div>
   );
 };
-
 

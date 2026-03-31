@@ -258,19 +258,19 @@ def load_keyframes_data(video_id: str, data_root: str) -> Optional[Dict[int, flo
         
 #         # Add keyword-based suggestions
 #         for keyword in keywords[:limit//2]:
-#             suggestions.append(f"Tìm kiếm {keyword}")
-#             suggestions.append(f"Video có {keyword}")
+#             suggestions.append(f"Search for {keyword}")
+#             suggestions.append(f"Video with {keyword}")
         
-#         # Add common Vietnamese search patterns
+#         # Add common search patterns
 #         common_patterns = [
-#             "người",
-#             "xe",
-#             "nhà",
-#             "đường",
-#             "cửa hàng",
-#             "công viên",
-#             "trường học",
-#             "bệnh viện"
+#             "person",
+#             "vehicle",
+#             "house",
+#             "street",
+#             "store",
+#             "park",
+#             "school",
+#             "hospital"
 #         ]
         
 #         for pattern in common_patterns:
@@ -295,19 +295,19 @@ def load_keyframes_data(video_id: str, data_root: str) -> Optional[Dict[int, flo
 #     try:
 #         filters = {
 #             "objects": [
-#                 "người", "xe", "cây", "nhà", "đường", "cửa hàng",
-#                 "công viên", "trường học", "bệnh viện", "xe máy",
-#                 "ô tô", "xe đạp", "mèo", "chó", "chim"
+#                 "person", "vehicle", "tree", "house", "street", "store",
+#                 "park", "school", "hospital", "motorbike",
+#                 "car", "bicycle", "cat", "dog", "bird"
 #             ],
 #             "locations": [
-#                 "hà nội", "sài gòn", "hồ chí minh", "tp.hcm", "hcm",
-#                 "đà nẵng", "huế", "nha trang", "vũng tàu"
+#                 "hanoi", "saigon", "ho chi minh city", "tp.hcm", "hcm",
+#                 "da nang", "hue", "nha trang", "vung tau"
 #             ],
 #             "time_of_day": [
-#                 "sáng", "trưa", "chiều", "tối", "đêm"
+#                 "morning", "noon", "afternoon", "evening", "night"
 #             ],
 #             "weather": [
-#                 "nắng", "mưa", "mây", "trời quang"
+#                 "sunny", "rainy", "cloudy", "clear sky"
 #             ]
 #         }
         
@@ -600,7 +600,7 @@ async def generate_rag_answer(
         
         # Check if frame exists
         if not Path(frame_path).exists():
-            raise HTTPException(status_code=404, detail="Hình ảnh không tồn tại.")
+            raise HTTPException(status_code=404, detail="Image does not exist.")
         
         # Build image URL
         image_url = f"/static/keyframes/{video_id}/{frame_number:03d}.jpg"

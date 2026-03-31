@@ -28,7 +28,7 @@ interface SearchBarProps {
 export const SearchBar: React.FC<SearchBarProps> = ({
   onSearch,
   isLoading = false,
-  placeholder = "Tìm kiếm video bằng văn bản, hình ảnh hoặc giọng nói...",
+  placeholder = "Search videos with text, image, or voice...",
   className = ""
 }) => {
   const [query, setQuery] = useState('');
@@ -100,7 +100,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       }, 1000);
     } catch (error) {
       console.error('Failed to start recording:', error);
-      alert('Không thể truy cập microphone. Vui lòng kiểm tra quyền truy cập.');
+      alert('Unable to access the microphone. Please check browser permissions.');
     }
   }, []);
 
@@ -214,9 +214,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       {/* Search Type Tabs */}
       <div className="flex mb-4 space-x-1 bg-gray-100 rounded-lg p-1">
         {[
-          { type: 'text', icon: Search, label: 'Văn bản' },
-          { type: 'image', icon: Image, label: 'Hình ảnh' },
-          { type: 'audio', icon: Mic, label: 'Giọng nói' }
+          { type: 'text', icon: Search, label: 'Text' },
+          { type: 'image', icon: Image, label: 'Image' },
+          { type: 'audio', icon: Mic, label: 'Voice' }
         ].map(({ type, icon: Icon, label }) => (
           <button
             key={type}
@@ -261,7 +261,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               className={`absolute right-16 top-1/2 transform -translate-y-1/2 p-1 rounded-md transition-all ${
                 useRAG ? 'bg-primary-100 text-primary-600' : 'text-gray-400 hover:text-gray-600'
               }`}
-              title="Sử dụng AI để tạo câu trả lời"
+              title="Use AI to generate an answer"
             >
               <Sparkles size={16} />
             </button>
@@ -296,10 +296,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                 <input {...getInputProps()} />
                 <Upload className="mx-auto mb-4 text-gray-400" size={32} />
                 <p className="text-lg font-medium text-gray-700 mb-2">
-                  {isDragActive ? 'Thả ảnh vào đây' : 'Kéo thả ảnh hoặc click để chọn'}
+                  {isDragActive ? 'Drop the image here' : 'Drag and drop an image or click to browse'}
                 </p>
                 <p className="text-sm text-gray-500">
-                  Hỗ trợ: JPG, PNG, GIF, WebP
+                  Supported formats: JPG, PNG, GIF, WebP
                 </p>
               </div>
             ) : (
@@ -320,7 +320,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Mô tả thêm về ảnh (tùy chọn)..."
+                    placeholder="Add an optional image description..."
                     className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                   />
                   <button
@@ -331,7 +331,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                     {isLoading ? (
                       <Loader2 size={16} className="animate-spin" />
                     ) : (
-                      'Tìm kiếm'
+                      'Search'
                     )}
                   </button>
                 </div>
@@ -353,10 +353,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                     <Mic size={24} />
                   </button>
                   <p className="text-lg font-medium text-gray-700">
-                    Nhấn để bắt đầu ghi âm
+                    Press to start recording
                   </p>
                   <p className="text-sm text-gray-500">
-                    Nói rõ ràng để có kết quả tốt nhất
+                    Speak clearly for the best results
                   </p>
                 </div>
               ) : isRecording ? (
@@ -368,7 +368,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                     <MicOff size={24} />
                   </button>
                   <p className="text-lg font-medium text-red-600 mb-2">
-                    Đang ghi âm... {formatRecordingTime(recordingTime)}
+                    Recording... {formatRecordingTime(recordingTime)}
                   </p>
                   <div className="w-16 h-1 bg-red-500 mx-auto rounded-full animate-pulse"></div>
                 </div>
@@ -388,7 +388,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                       type="text"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Mô tả thêm về âm thanh (tùy chọn)..."
+                      placeholder="Add an optional audio description..."
                       className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                     />
                     <button
@@ -399,14 +399,14 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                       {isLoading ? (
                         <Loader2 size={16} className="animate-spin" />
                       ) : (
-                        'Tìm kiếm'
+                        'Search'
                       )}
                     </button>
                     <button
                       onClick={clearInput}
                       className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all"
                     >
-                      Ghi lại
+                      Record again
                     </button>
                   </div>
                 </div>
@@ -427,7 +427,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               {/* Search Suggestions */}
               {suggestions.length > 0 && (
                 <div className="p-2">
-                  <div className="text-xs font-medium text-gray-500 px-3 py-1">Gợi ý tìm kiếm</div>
+                  <div className="text-xs font-medium text-gray-500 px-3 py-1">Suggestions</div>
                   {suggestions.map((suggestion, index) => (
                     <button
                       key={index}
@@ -444,7 +444,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               {/* Search History */}
               {searchHistory.length > 0 && (
                 <div className="p-2 border-t border-gray-100">
-                  <div className="text-xs font-medium text-gray-500 px-3 py-1">Lịch sử tìm kiếm</div>
+                  <div className="text-xs font-medium text-gray-500 px-3 py-1">Search history</div>
                   {searchHistory.slice(0, 5).map((item) => (
                     <button
                       key={item.id}
@@ -454,7 +454,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                       <History size={14} className="inline mr-2 text-gray-400" />
                       {item.query}
                       <span className="text-xs text-gray-400 ml-2">
-                        {new Date(item.timestamp).toLocaleDateString('vi-VN')}
+                        {new Date(item.timestamp).toLocaleDateString('en-US')}
                       </span>
                     </button>
                   ))}
